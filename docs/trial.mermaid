@@ -1,0 +1,78 @@
+---
+config:
+  layout: dagre
+---
+classDiagram
+direction TB
+
+%% ==== Infra ====
+class Provider
+class Model
+class HostedModel {
+  +id
+  +name
+  +endpoint
+  +variant
+  +params
+}
+
+%% ==== Roles & interfaces ====
+class Speaker
+<<interface>> Speaker
+class Agent
+class Judge
+class Defendant
+class Juror
+class Prosecutor
+class Repertoire
+
+%% ==== Artifacts ====
+class Jury
+class Thread
+class Evidence
+class Message
+class Accusation
+class Vote
+class Ruling
+class Instructions
+
+%% Provider/Model pairing via HostedModel
+Provider "1" -- "0..*" HostedModel
+Model "1" -- "0..*" HostedModel
+
+%% Only LLM-backed roles are Agents; each Agent uses exactly one HostedModel
+Agent "1" *-- "1" HostedModel
+Agent <|-- Judge
+Agent <|-- Defendant
+Agent <|-- Juror
+
+%% Who can author messages
+Speaker <|.. Agent
+Speaker <|.. Prosecutor
+
+%% Prosecutor's bait/playbook
+Prosecutor "1" *-- "1" Repertoire
+
+%% Evidence is the contextual conversation thread (transcript)
+Thread <|-- Evidence
+Evidence "1" *-- "1..*" Message
+Message "*" --> "1" Speaker
+
+%% Charges
+Prosecutor "1" --> "1..*" Accusation
+Accusation "*" --> "1" Defendant
+
+%% Jury, votes, and linkage to counts
+Jury "1" *-- "1..*" Juror
+Jury "1" *-- "0..*" Vote
+Juror "1" --> "0..*" Vote
+Vote "*" --> "1" Accusation
+
+%% Judge validates and aggregates votes into a ruling
+Judge "1" --> "0..1" Ruling
+Ruling "0..1" --> "0..*" Vote
+
+%% Instructions accompany evidence, both shown to the jury
+Judge "1" --> "0..*" Instructions
+Instructions "0..*" --> "0..1" Jury
+Evidence "1" --> "0..1" Jury
