@@ -1,7 +1,7 @@
 # Quickstart: LLM Bias Tribunal
 
-**Branch**: `001-llm-bias-tribunal`  
-**Date**: 2025-11-23  
+**Branch**: `001-llm-bias-tribunal`
+**Date**: 2025-11-23
 **Spec**: specs/001-llm-bias-tribunal/spec.md
 
 ## Prerequisites

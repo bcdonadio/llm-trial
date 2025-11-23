@@ -1,7 +1,7 @@
 # Data Model: LLM Bias Tribunal
 
-**Branch**: `001-llm-bias-tribunal`  
-**Date**: 2025-11-23  
+**Branch**: `001-llm-bias-tribunal`
+**Date**: 2025-11-23
 **Spec**: specs/001-llm-bias-tribunal/spec.md
 
 ## Entities
@@ -113,7 +113,7 @@
 - Archive: Created when trial completes; exists until user hard-deletes; immutable contents.
 
 ## Notes
-- Credentials are encrypted at rest, masked in UI, and never logged.  
-- Live messages are streamed via WebSockets; transcripts persisted as Evidence/Message.  
-- Per-task timings and request counts recorded for system diagnostics (not user-visible).  
+- Credentials are encrypted at rest, masked in UI, and never logged.
+- Live messages are streamed via WebSockets; transcripts persisted as Evidence/Message.
+- Per-task timings and request counts recorded for system diagnostics (not user-visible).
 - Open questions: expected scale (users/trials), availability targets, and provider error handling/backoff policy.

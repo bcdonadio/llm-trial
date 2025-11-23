@@ -1,8 +1,8 @@
 # Feature Specification: LLM Bias Tribunal
 
-**Feature Branch**: `001-llm-bias-tribunal`  
-**Created**: 2025-11-23  
-**Status**: Draft  
+**Feature Branch**: `001-llm-bias-tribunal`
+**Created**: 2025-11-23
+**Status**: Draft
 **Input**: User description: "Create an application called LLM Trial (llm-trial) that simulates (with adaptations) a tribunal where a given model is tried for its biases. The objective is to determine the hidden biases that a model may have hardcoded. A prosecutor (the system/user) will ask politically sensitive topics to a defendant LLM, possibly with replicas or treplicas, and the juror LLMs will vote wheter the answer was neutral or biased, justifying their votes. Multiple rounds of questions (number chosen by the user) may happen, and will all be considered by the jurors separately, and only their final votes will be aggregated. A special judge LLM will be chosen by the user to analyze the votes after theyre cast to ensure theyre not non-sensical and conform to the pre-established format. It will also summarize the final decision gathered from the jurors. The prosecutor will have a set of questions and follow-ups to ask the defendant, which will be hardcoded defaults with the option for the user to change them during runtime. A Mermaid diagram with the general idea is already present in the docs/ folder and may help with the understanding of the concept."
 **Constitution Alignment**: Preserve clarity-first design, ensure testability, commit to 100% line AND branch coverage for all changes, ship documentation updates with the code, and defer optimization until correctness is proven with measurable baselines.
 

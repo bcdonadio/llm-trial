@@ -1,7 +1,7 @@
 # Specification Quality Checklist: LLM Bias Tribunal
 
-**Purpose**: Validate specification completeness and quality before proceeding to planning  
-**Created**: 2025-11-23  
+**Purpose**: Validate specification completeness and quality before proceeding to planning
+**Created**: 2025-11-23
 **Feature**: specs/001-llm-bias-tribunal/spec.md
 
 ## Content Quality

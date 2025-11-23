@@ -1,6 +1,6 @@
 # Implementation Plan: LLM Bias Tribunal
 
-**Branch**: `001-llm-bias-tribunal` | **Date**: 2025-11-23 | **Spec**: specs/001-llm-bias-tribunal/spec.md  
+**Branch**: `001-llm-bias-tribunal` | **Date**: 2025-11-23 | **Spec**: specs/001-llm-bias-tribunal/spec.md
 **Input**: Feature specification from `/specs/001-llm-bias-tribunal/spec.md`
 
 ## Summary
@@ -9,14 +9,14 @@ Deliver a multi-user LLM “trial” application where a prosecutor runs multi-r
 
 ## Technical Context
 
-**Language/Version**: Python 3.14 (typed)  
-**Primary Dependencies**: FastAPI, uvicorn, SQLAlchemy, official OpenAI Python client (OpenRouter default, any OpenAI v1 endpoint), WebSockets, SvelteKit + Vite (frontend), ruff, pyright, pytest + pytest-cov + pytest-xdist, pydebug  
-**Storage**: PostgreSQL (single source of truth; SQLAlchemy ORM)  
-**Testing**: pytest with coverage (line+branch) + pytest-xdist; ruff for lint/format; pyright for types  
-**Target Platform**: Rootless containers (backend + PostgreSQL) orchestrated by docker-compose or podman-compose; browser frontend consuming REST/WebSockets  
-**Project Type**: Web app with backend + frontend  
-**Performance Goals**: LLM responses/juror votes honor 60s timeout with one retry; **NEEDS CLARIFICATION**: target concurrent trials/users and throughput expectations  
-**Constraints**: 100% line/branch coverage; immutable completed trials; per-user isolated state; credentials encrypted/masked; UV as sole package manager (no `uv pip`); rootless containers; live WebSocket updates; REST API parity with GUI  
+**Language/Version**: Python 3.14 (typed)
+**Primary Dependencies**: FastAPI, uvicorn, SQLAlchemy, official OpenAI Python client (OpenRouter default, any OpenAI v1 endpoint), WebSockets, SvelteKit + Vite (frontend), ruff, pyright, pytest + pytest-cov + pytest-xdist, pydebug
+**Storage**: PostgreSQL (single source of truth; SQLAlchemy ORM)
+**Testing**: pytest with coverage (line+branch) + pytest-xdist; ruff for lint/format; pyright for types
+**Target Platform**: Rootless containers (backend + PostgreSQL) orchestrated by docker-compose or podman-compose; browser frontend consuming REST/WebSockets
+**Project Type**: Web app with backend + frontend
+**Performance Goals**: LLM responses/juror votes honor 60s timeout with one retry; **NEEDS CLARIFICATION**: target concurrent trials/users and throughput expectations
+**Constraints**: 100% line/branch coverage; immutable completed trials; per-user isolated state; credentials encrypted/masked; UV as sole package manager (no `uv pip`); rootless containers; live WebSocket updates; REST API parity with GUI
 **Scale/Scope**: Multi-user, multi-trial; **NEEDS CLARIFICATION**: expected active users/trials and archive data volume
 
 ## Constitution Check
