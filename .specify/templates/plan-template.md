@@ -31,7 +31,11 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Clarity: Proposed approach favors readability (explicit naming, small composable units, no hidden side effects); any complexity is justified in the plan.
+- Testability: Design exposes deterministic seams (dependency injection, controllable side effects) so all behavior can be isolated in automated tests.
+- Coverage: Plan commits to 100% line AND branch coverage for all touched code with tooling/reporting noted; no work proceeds without a coverage strategy.
+- Documentation: Plan lists the documentation to update alongside the code (README, specs, quickstarts, API docs, migration notes) as part of Definition of Done.
+- Performance discipline: Optimization work is deferred until correctness, tests, and docs are complete; any planned optimization includes baseline metrics and measurement approach.
 
 ## Project Structure
 

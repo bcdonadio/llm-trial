@@ -4,8 +4,11 @@
 **Created**: [DATE]  
 **Status**: Draft  
 **Input**: User description: "$ARGUMENTS"
+**Constitution Alignment**: Preserve clarity-first design, ensure testability, commit to 100% line AND branch coverage for all changes, ship documentation updates with the code, and defer optimization until correctness is proven with measurable baselines.
 
 ## User Scenarios & Testing *(mandatory)*
+
+Every story must describe automated tests that deliver full line and branch coverage for the code it introduces or changes, and identify the documentation that will be updated alongside implementation.
 
 <!--
   IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by importance.
