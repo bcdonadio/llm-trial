@@ -6,3 +6,29 @@
 .codex/prompts/
 .codex/sessions/
 .codex/version.json
+
+# Python / backend
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.local
+.env.*.local
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.ruff_cache/
+.pyrightcache/
+
+# Node / frontend
+node_modules/
+.svelte-kit/
+.vite/
+dist/
+build/
+
+# Editor/OS
+.DS_Store
+.idea/
+.vscode/
