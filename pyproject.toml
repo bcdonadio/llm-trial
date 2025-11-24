@@ -22,3 +22,17 @@ dev-dependencies = [
     "pytest-cov",
     "pytest-xdist",
 ]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+extend-select = ["E", "F", "I"]
+
+[tool.pyright]
+pythonVersion = "3.14"
+typeCheckingMode = "strict"
+include = ["backend"]
+
+[tool.pytest.ini_options]
+addopts = "-q --cov --cov-branch --maxfail=1"
+testpaths = ["backend/tests"]

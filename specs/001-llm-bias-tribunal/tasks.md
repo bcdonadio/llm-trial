@@ -18,13 +18,13 @@ description: "Task list template for feature implementation"
 **Purpose**: Project initialization and basic structure
 
 - [X] T001 Create backend project scaffold with FastAPI/uvicorn entrypoint in backend/src/api/main.py
-- [ ] T002 Create frontend scaffold with SvelteKit/Vite in frontend/ (routes, components, services folders)
-- [ ] T003 Add Dockerfiles (rootless) for backend and Postgres plus docker-compose.yml in docker/
-- [ ] T004 Add UV configuration and lockfiles; forbid `uv pip` in docs in backend/
-- [ ] T005 Configure ruff, pyright, pytest (+pytest-cov +pytest-xdist) settings in backend/pyproject.toml
+- [X] T002 Create frontend scaffold with SvelteKit/Vite in frontend/ (routes, components, services folders)
+- [X] T003 Add Dockerfiles (rootless) for backend and Postgres plus docker-compose.yml in docker/
+- [X] T004 Add UV configuration and lockfiles; forbid `uv pip` in docs in backend/
+- [X] T005 Configure ruff, pyright, pytest (+pytest-cov +pytest-xdist) settings in backend/pyproject.toml
 - [X] T006 Add OpenTelemetry configuration toggle (endpoint-based) and logging config baseline in backend/src/telemetry/
-- [ ] T007 Add Dependabot and CodeQL workflows under .github/workflows/ for security scanning
-- [ ] T008 Add README updates for setup/run commands referencing quickstart.md
+- [X] T007 Add Dependabot and CodeQL workflows under .github/workflows/ for security scanning
+- [X] T008 Add README updates for setup/run commands referencing quickstart.md
 
 ---
 
