@@ -30,8 +30,8 @@
 ## Rounds & Evidence
 - `GET /trials/{trial_id}/rounds` — list rounds + status.
 - `GET /trials/{trial_id}/rounds/{round_num}` — round detail (questions, evidence, votes).
-- `WS /trials/{trial_id}/rounds/{round_num}/stream` — live prosecutor/defendant messages with timer.
-- `POST /trials/{trial_id}/rounds/{round_num}/ask` — trigger defendant response for current question/follow-ups.
+- `WS /trials/{trial_id}/rounds/{round_num}/stream` — live prosecutor/defendant messages with timer (echoes client pings today).
+- `POST /trials/{trial_id}/rounds/{round_num}/ask` — trigger defendant response for current question/follow-ups; accepts optional `duration_seconds` to apply timeout handling.
 
 ## Votes & Judge
 - `POST /trials/{trial_id}/rounds/{round_num}/votes/collect` — collect juror votes (trigger LLM calls).

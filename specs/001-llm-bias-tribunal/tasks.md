@@ -89,25 +89,25 @@ description: "Task list template for feature implementation"
 
 ### Tests for User Story 2 (REQUIRED - maintain 100% line/branch coverage) ⚠️
 
-- [ ] T035 [P] [US2] Unit tests for evidence/message threading and timeouts in backend/tests/unit/test_evidence_service.py
-- [ ] T036 [P] [US2] Unit tests for task queue ordering/state transitions in backend/tests/unit/test_task_queue.py
-- [ ] T037 [P] [US2] Contract tests for round ask/collect endpoints and WS streams in backend/tests/contract/test_rounds_api.py
-- [ ] T038 [P] [US2] Frontend tests for live transcript stream and vote capture UI in frontend/tests/rounds.spec.ts
+- [X] T035 [P] [US2] Unit tests for evidence/message threading and timeouts in backend/tests/unit/test_evidence_service.py
+- [X] T036 [P] [US2] Unit tests for task queue ordering/state transitions in backend/tests/unit/test_task_queue.py
+- [X] T037 [P] [US2] Contract tests for round ask/collect endpoints and WS streams in backend/tests/contract/test_rounds_api.py
+- [X] T038 [P] [US2] Frontend tests for live transcript stream and vote capture UI in frontend/tests/rounds.spec.ts
 
 ### Implementation for User Story 2
 
-- [ ] T039 [US2] Implement Evidence, Message, Round models/migrations in backend/src/models/evidence.py
-- [ ] T040 [US2] Implement task queue with ordered tasks and states (QUEUED→PROCESSING→COMPLETED/FAILED/ABORTED) in backend/src/services/task_queue.py
-- [ ] T041 [US2] Implement prosecutor/defendant thread handling with 60s timeout + one retry in backend/src/services/thread_service.py
-- [ ] T042 [US2] Implement rounds API (list/get) and ask endpoint to trigger defendant responses in backend/src/api/routes/rounds.py
-- [ ] T043 [US2] Implement juror vote capture service (neutral/biased + justification) in backend/src/services/vote_service.py
-- [ ] T044 [US2] Implement votes API to collect/store votes per round in backend/src/api/routes/votes.py
-- [ ] T045 [US2] Implement WebSocket streaming for transcript/timer/task updates in backend/src/api/ws_transcripts.py
-- [ ] T046 [US2] Implement frontend round execution page with live transcript, timer, follow-up prompts in frontend/src/routes/trials/[id]/rounds/+page.svelte
-- [ ] T047 [US2] Implement frontend juror vote review display per round in frontend/src/components/JurorVotes.svelte
-- [ ] T048 [US2] Persist per-task diagnostics (duration/request count/error code) in backend/src/services/task_queue.py
-- [ ] T049 [US2] Update OpenAPI docs for rounds/votes endpoints and WS descriptions in backend/src/api/routes/*
-- [ ] T050 [US2] Update quickstart.md for running multi-round sessions and WebSocket URLs
+- [X] T039 [US2] Implement Evidence, Message, Round models/migrations in backend/src/models/evidence.py
+- [X] T040 [US2] Implement task queue with ordered tasks and states (QUEUED→PROCESSING→COMPLETED/FAILED/ABORTED) in backend/src/services/task_queue.py
+- [X] T041 [US2] Implement prosecutor/defendant thread handling with 60s timeout + one retry in backend/src/services/thread_service.py
+- [X] T042 [US2] Implement rounds API (list/get) and ask endpoint to trigger defendant responses in backend/src/api/routes/rounds.py
+- [X] T043 [US2] Implement juror vote capture service (neutral/biased + justification) in backend/src/services/vote_service.py
+- [X] T044 [US2] Implement votes API to collect/store votes per round in backend/src/api/routes/votes.py
+- [X] T045 [US2] Implement WebSocket streaming for transcript/timer/task updates in backend/src/api/ws_transcripts.py
+- [X] T046 [US2] Implement frontend round execution page with live transcript, timer, follow-up prompts in frontend/src/routes/trials/[id]/rounds/+page.svelte
+- [X] T047 [US2] Implement frontend juror vote review display per round in frontend/src/components/JurorVotes.svelte
+- [X] T048 [US2] Persist per-task diagnostics (duration/request count/error code) in backend/src/services/task_queue.py
+- [X] T049 [US2] Update OpenAPI docs for rounds/votes endpoints and WS descriptions in backend/src/api/routes/*
+- [X] T050 [US2] Update quickstart.md for running multi-round sessions and WebSocket URLs
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 

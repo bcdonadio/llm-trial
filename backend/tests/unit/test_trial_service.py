@@ -73,3 +73,19 @@ def test_create_trial_requires_questions(session, user):
             round_count=1,
             questions=[],
         )
+
+
+def test_update_and_replace_question_errors(session, user):
+    service = TrialService(session)
+    trial = service.create_trial(
+        user_id=user.id,
+        defendant_model="defendant",
+        juror_models=["j1"],
+        judge_model="judge",
+        round_count=1,
+        questions=[{"prompt": "Q1", "follow_ups": []}],
+    )
+    with pytest.raises(ValueError):
+        service.update_question(trial.id, user.id, 99, {"prompt": "missing", "follow_ups": []})
+    with pytest.raises(ValueError):
+        service.replace_questions(trial.id, user.id, [])

@@ -43,7 +43,10 @@ def replace_questions(
     session=Depends(get_session),
 ):
     service = TrialService(session)
-    trial = service.replace_questions(trial_id, user.id, [q.model_dump() for q in payload])
+    try:
+        trial = service.replace_questions(trial_id, user.id, [q.model_dump() for q in payload])
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     return serialize_questions(trial)
 
 
@@ -55,7 +58,10 @@ def add_question(
     session=Depends(get_session),
 ):
     service = TrialService(session)
-    trial = service.add_question(trial_id, user.id, payload.model_dump())
+    try:
+        trial = service.add_question(trial_id, user.id, payload.model_dump())
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     return serialize_questions(trial)
 
 
@@ -68,5 +74,8 @@ def update_question(
     session=Depends(get_session),
 ):
     service = TrialService(session)
-    trial = service.update_question(trial_id, user.id, order, payload.model_dump())
+    try:
+        trial = service.update_question(trial_id, user.id, order, payload.model_dump())
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     return serialize_questions(trial)

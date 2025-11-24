@@ -39,4 +39,7 @@
 ## API Notes
 - Auth endpoints: `/auth/register`, `/auth/login`, `/auth/logout` (Authorization header carries token).
 - Trials endpoints: `/trials` (create/list/get/start) and `/trials/{id}/questions` for question management.
+- Rounds endpoints: `/trials/{id}/rounds` (list/detail) and `/trials/{id}/rounds/{round}/ask` to trigger a question/response cycle (supports `duration_seconds` for timeout testing).
+- Votes endpoints: `/trials/{id}/rounds/{round}/votes/collect` and `/trials/{id}/rounds/{round}/votes` to capture/review juror decisions.
+- WebSockets: `/trials/{id}/rounds/{round}/stream` streams transcript updates (currently echoes client pings for connectivity tests).
 - Base URLs default to `http://localhost:8000` (REST) and `ws://localhost:8000` (WebSockets); override via env vars in .env.example.

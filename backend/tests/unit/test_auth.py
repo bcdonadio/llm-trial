@@ -74,3 +74,19 @@ def test_login_invalid_credentials(session):
     )
     assert service.login("carol", "wrong") is None
     assert service.login("unknown", "pw") is None
+
+
+def test_verify_password_and_logout_branches(session):
+    service = AuthService(session)
+    # malformed hash should return False
+    assert service._verify_password("pw", "bad-hash") is False
+    token = service.register(
+        username="dave",
+        password="pw",
+        provider_endpoint="https://example.com",
+        api_key="k",
+        question_customizations={},
+    )
+    assert service.validate_session(token)
+    service.logout(token)
+    assert not service.validate_session(token)

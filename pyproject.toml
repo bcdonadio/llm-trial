@@ -36,5 +36,6 @@ typeCheckingMode = "strict"
 include = ["backend"]
 
 [tool.pytest.ini_options]
-addopts = "-q --cov --cov-branch --maxfail=1"
+addopts = "-q --cov=backend/src --cov-branch --maxfail=1"
 testpaths = ["backend/tests"]
+markers = ["asyncio"]

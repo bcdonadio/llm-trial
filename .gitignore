@@ -20,6 +20,7 @@ coverage.xml
 htmlcov/
 .ruff_cache/
 .pyrightcache/
+dev.db
 
 # Node / frontend
 node_modules/

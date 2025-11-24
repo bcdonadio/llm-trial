@@ -32,6 +32,9 @@ class Trial(Base):
     question_set = relationship(
         "QuestionSet", back_populates="trial", uselist=False, cascade="all, delete-orphan"
     )
+    rounds = relationship(
+        "Round", back_populates="trial", order_by="Round.number", cascade="all, delete-orphan"
+    )
 
 
 class QuestionSet(Base):
