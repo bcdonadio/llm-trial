@@ -41,11 +41,11 @@ description: "Task list template for feature implementation"
 - [X] T013 Implement auth API endpoints (register/login/logout) in backend/src/api/routes/auth.py
 - [X] T014 Add auth middleware to enforce one active session per user using auth token in backend/src/api/middleware/session_guard.py
 - [X] T015 Implement base WebSocket infrastructure and connection manager in backend/src/api/ws.py
-- [ ] T016 Add OpenTelemetry instrumentation hooks (HTTP, DB, WS) guarded by endpoint presence in backend/src/telemetry/
+- [X] T016 Add OpenTelemetry instrumentation hooks (HTTP, DB, WS) guarded by endpoint presence in backend/src/telemetry/
 - [X] T017 Add logging to stdout with error codes correlation in backend/src/telemetry/logging.py
-- [ ] T018 Add base frontend layout and error popup component with error code display in frontend/src/components/ErrorToast.svelte
-- [ ] T019 Add CI scripts to run ruff, pyright, pytest with coverage and xdist in backend/ci/
-- [ ] T020 Seed default config files (.env.example) for API keys/endpoints (no secrets) in repo root
+- [X] T018 Add base frontend layout and error popup component with error code display in frontend/src/components/ErrorToast.svelte
+- [X] T019 Add CI scripts to run ruff, pyright, pytest with coverage and xdist in backend/ci/
+- [X] T020 Seed default config files (.env.example) for API keys/endpoints (no secrets) in repo root
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
