@@ -1,0 +1,145 @@
+openapi: 3.1.0
+info:
+  title: Markdown Lint Service
+  version: 0.1.0
+paths:
+  /lint/markdown/run:
+    post:
+      summary: Run Markdown linting on specified scope
+      description: Triggers a lint run for staged, changed, or full-repository Markdown content and returns violations.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [scope]
+              properties:
+                scope:
+                  type: string
+                  enum: [staged, changed, repository]
+                  description: Which files to lint.
+                paths:
+                  type: array
+                  items:
+                    type: string
+                  description: Optional explicit list of Markdown paths to lint.
+      responses:
+        '200':
+          description: Lint results
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, summary, violations]
+                properties:
+                  status:
+                    type: string
+                    enum: [pass, fail]
+                  summary:
+                    type: object
+                    properties:
+                      filesChecked:
+                        type: integer
+                      violationsCount:
+                        type: integer
+                      durationSeconds:
+                        type: number
+                  violations:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/LintViolation'
+  /lint/markdown/exemptions:
+    post:
+      summary: Propose a Markdown lint exemption
+      description: Records an exemption for generated or third-party Markdown with justification.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pattern, justification]
+              properties:
+                pattern:
+                  type: string
+                  description: File path or glob to exempt.
+                justification:
+                  type: string
+                  description: Reason for the exemption.
+                expiresOn:
+                  type: string
+                  format: date
+                  description: Optional expiration date for the exemption.
+      responses:
+        '201':
+          description: Exemption recorded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Exemption'
+  /lint/markdown/config:
+    get:
+      summary: Retrieve active Markdown lint configuration
+      description: Returns the current lint rules and ignore patterns used by enforcement.
+      responses:
+        '200':
+          description: Current configuration
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  rules:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/LintRule'
+                  ignores:
+                    type: array
+                    items:
+                      type: string
+
+components:
+  schemas:
+    LintViolation:
+      type: object
+      properties:
+        documentPath:
+          type: string
+        line:
+          type: integer
+        column:
+          type: integer
+        ruleId:
+          type: string
+        message:
+          type: string
+        suggestedFix:
+          type: string
+    Exemption:
+      type: object
+      properties:
+        pattern:
+          type: string
+        justification:
+          type: string
+        expiresOn:
+          type: string
+          format: date
+        createdAt:
+          type: string
+          format: date-time
+    LintRule:
+      type: object
+      properties:
+        ruleId:
+          type: string
+        description:
+          type: string
+        severity:
+          type: string
+          enum: [info, warning, error]
+        enabled:
+          type: boolean
+        rationale:
+          type: string

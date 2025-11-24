@@ -16,6 +16,7 @@ dependencies = [
 [tool.uv]
 dev-dependencies = [
     "pre-commit",
+    "pymarkdownlnt==0.9.23",
     "ruff",
     "pyright",
     "pytest",

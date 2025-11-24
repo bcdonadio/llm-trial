@@ -1,8 +1,3 @@
----
-
-description: "Task list template for feature implementation"
----
-
 # Tasks: LLM Bias Tribunal
 
 **Input**: Design documents from `/specs/001-llm-bias-tribunal/`

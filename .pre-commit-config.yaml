@@ -11,6 +11,14 @@ repos:
     hooks:
       - id: ruff-format
 
+  - repo: https://github.com/jackdewinter/pymarkdown
+    rev: v0.9.23
+    hooks:
+      - id: pymarkdown
+        args: ["--config", ".pymarkdown.json", "scan"]
+        files: "\\.(md|markdown)$"
+        exclude: "^\\.codex/|^\\.specify/"
+
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.18.0
     hooks:
