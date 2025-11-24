@@ -1,6 +1,14 @@
 from fastapi import FastAPI
 
+from backend.src.api.routes import auth
+from backend.src.telemetry.logging import configure_logging
+from backend.src.telemetry.otel import configure_otel
+
+configure_logging()
+
 app = FastAPI(title="LLM Bias Tribunal")
+app.include_router(auth.router, prefix="/auth", tags=["auth"])
+configure_otel(app)
 
 
 @app.get("/health", tags=["system"])

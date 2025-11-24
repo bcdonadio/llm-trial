@@ -34,15 +34,15 @@ description: "Task list template for feature implementation"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T009 Implement PostgreSQL connection setup and SQLAlchemy base in backend/src/db/session.py
-- [ ] T010 Add alembic/migration setup and initial empty migration in backend/
-- [ ] T011 Implement auth models (User) and password hashing in backend/src/models/user.py
-- [ ] T012 Implement auth service (register/login, token issuance) in backend/src/services/auth_service.py
-- [ ] T013 Implement auth API endpoints (register/login/logout) in backend/src/api/routes/auth.py
-- [ ] T014 Add auth middleware to enforce one active session per user using auth token in backend/src/api/middleware/session_guard.py
-- [ ] T015 Implement base WebSocket infrastructure and connection manager in backend/src/api/ws.py
+- [X] T009 Implement PostgreSQL connection setup and SQLAlchemy base in backend/src/db/session.py
+- [X] T010 Add alembic/migration setup and initial empty migration in backend/
+- [X] T011 Implement auth models (User) and password hashing in backend/src/models/user.py
+- [X] T012 Implement auth service (register/login, token issuance) in backend/src/services/auth_service.py
+- [X] T013 Implement auth API endpoints (register/login/logout) in backend/src/api/routes/auth.py
+- [X] T014 Add auth middleware to enforce one active session per user using auth token in backend/src/api/middleware/session_guard.py
+- [X] T015 Implement base WebSocket infrastructure and connection manager in backend/src/api/ws.py
 - [ ] T016 Add OpenTelemetry instrumentation hooks (HTTP, DB, WS) guarded by endpoint presence in backend/src/telemetry/
-- [ ] T017 Add logging to stdout with error codes correlation in backend/src/telemetry/logging.py
+- [X] T017 Add logging to stdout with error codes correlation in backend/src/telemetry/logging.py
 - [ ] T018 Add base frontend layout and error popup component with error code display in frontend/src/components/ErrorToast.svelte
 - [ ] T019 Add CI scripts to run ruff, pyright, pytest with coverage and xdist in backend/ci/
 - [ ] T020 Seed default config files (.env.example) for API keys/endpoints (no secrets) in repo root
