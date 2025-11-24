@@ -14,3 +14,7 @@ Multi-user application to run LLM “trials” with prosecutor prompts, juror vo
 - Use `uv` for Python dependencies (no `uv pip`).
 - Pre-commit hooks installed: run `uv run pre-commit run --all-files`.
 - OpenTelemetry is enabled only when an OTLP endpoint env var is set.
+
+## API
+- Auth: `/auth/register`, `/auth/login`, `/auth/logout` (token via `Authorization` header)
+- Trials: `/trials` (create/list/get/start) and `/trials/{id}/questions`

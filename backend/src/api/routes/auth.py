@@ -28,6 +28,12 @@ class TokenResponse(BaseModel):
     token: str
 
 
+class LogoutResponse(BaseModel):
+    status: str
+    token: str
+    request_id: str
+
+
 SessionDep = Annotated[Session, Depends(get_session)]
 
 
@@ -56,8 +62,8 @@ def login(payload: LoginRequest, db: SessionDep) -> TokenResponse:
     return TokenResponse(token=token)
 
 
-@router.post("/logout")
-def logout(db: SessionDep, token: str) -> dict[str, str]:
+@router.post("/logout", response_model=LogoutResponse)
+def logout(db: SessionDep, token: str) -> LogoutResponse:
     service = AuthService(db)
     service.logout(token=token)
-    return {"status": "logged_out", "token": token, "request_id": str(uuid.uuid4())}
+    return LogoutResponse(status="logged_out", token=token, request_id=str(uuid.uuid4()))

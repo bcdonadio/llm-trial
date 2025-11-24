@@ -2,18 +2,14 @@ import datetime as dt
 import uuid
 
 from sqlalchemy import Column, DateTime, String, Text
-from sqlalchemy.dialects.postgresql import JSONB, UUID
+from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.types import JSON
 
 from backend.src.db.session import Base
 
 
 def _json_type():
-    # Use JSONB when available (PostgreSQL), fallback to JSON otherwise.
-    try:
-        return JSONB
-    except Exception:  # pragma: no cover - fallback for non-psql
-        return JSON
+    return JSON
 
 
 class User(Base):

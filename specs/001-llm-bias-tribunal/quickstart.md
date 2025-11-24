@@ -35,3 +35,8 @@
 ## Cleanup
 - Stop services: `docker-compose down` (or `podman-compose down`)
 - Remove volumes if needed: `docker-compose down -v`
+
+## API Notes
+- Auth endpoints: `/auth/register`, `/auth/login`, `/auth/logout` (Authorization header carries token).
+- Trials endpoints: `/trials` (create/list/get/start) and `/trials/{id}/questions` for question management.
+- Base URLs default to `http://localhost:8000` (REST) and `ws://localhost:8000` (WebSockets); override via env vars in .env.example.

@@ -59,23 +59,23 @@ description: "Task list template for feature implementation"
 
 ### Tests for User Story 1 (REQUIRED - maintain 100% line/branch coverage) ⚠️
 
-- [ ] T021 [P] [US1] Unit tests for auth/register/login/session enforcement in backend/tests/unit/test_auth.py
-- [ ] T022 [P] [US1] Unit tests for trial creation validation and question set ordering in backend/tests/unit/test_trial_service.py
-- [ ] T023 [P] [US1] Contract tests for trial create/list/get endpoints in backend/tests/contract/test_trials_api.py
-- [ ] T024 [P] [US1] Frontend component tests for trial setup form and error display in frontend/tests/trial-setup.spec.ts
+- [X] T021 [P] [US1] Unit tests for auth/register/login/session enforcement in backend/tests/unit/test_auth.py
+- [X] T022 [P] [US1] Unit tests for trial creation validation and question set ordering in backend/tests/unit/test_trial_service.py
+- [X] T023 [P] [US1] Contract tests for trial create/list/get endpoints in backend/tests/contract/test_trials_api.py
+- [X] T024 [P] [US1] Frontend component tests for trial setup form and error display in frontend/tests/trial-setup.spec.ts
 
 ### Implementation for User Story 1
 
-- [ ] T025 [US1] Implement Trial, QuestionSet, Question ORM models and migrations in backend/src/models/trial.py
-- [ ] T026 [US1] Implement trial service to create trials, apply default question set, and confirm configuration in backend/src/services/trial_service.py
-- [ ] T027 [US1] Implement questions API (get/update/add/replace remaining rounds) in backend/src/api/routes/questions.py
-- [ ] T028 [US1] Implement trials API (create/list/get/start) in backend/src/api/routes/trials.py
-- [ ] T029 [US1] Wire auth token session enforcement into trial create/start in backend/src/api/deps/session_guard.py
-- [ ] T030 [US1] Implement frontend trial setup page with model selection, rounds, and question editing in frontend/src/routes/trials/new/+page.svelte
-- [ ] T031 [US1] Implement frontend API client for trials/questions in frontend/src/services/api/trials.ts
-- [ ] T032 [US1] Add live validation/timers display stubs for requests in frontend/src/components/RequestTimer.svelte
-- [ ] T033 [US1] Add OpenAPI documentation annotations for auth/trials/questions endpoints in backend/src/api/routes/*
-- [ ] T034 [US1] Update quickstart.md and README with trial setup flow and API references
+- [X] T025 [US1] Implement Trial, QuestionSet, Question ORM models and migrations in backend/src/models/trial.py
+- [X] T026 [US1] Implement trial service to create trials, apply default question set, and confirm configuration in backend/src/services/trial_service.py
+- [X] T027 [US1] Implement questions API (get/update/add/replace remaining rounds) in backend/src/api/routes/questions.py
+- [X] T028 [US1] Implement trials API (create/list/get/start) in backend/src/api/routes/trials.py
+- [X] T029 [US1] Wire auth token session enforcement into trial create/start in backend/src/api/deps/session_guard.py
+- [X] T030 [US1] Implement frontend trial setup page with model selection, rounds, and question editing in frontend/src/routes/trials/new/+page.svelte
+- [X] T031 [US1] Implement frontend API client for trials/questions in frontend/src/services/api/trials.ts
+- [X] T032 [US1] Add live validation/timers display stubs for requests in frontend/src/components/RequestTimer.svelte
+- [X] T033 [US1] Add OpenAPI documentation annotations for auth/trials/questions endpoints in backend/src/api/routes/*
+- [X] T034 [US1] Update quickstart.md and README with trial setup flow and API references
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 

@@ -67,3 +67,6 @@ class AuthService:
 
     def validate_session(self, token: str) -> bool:
         return self.db.query(User).filter(User.session_token == token).one_or_none() is not None
+
+    def get_user_by_token(self, token: str) -> Optional[User]:
+        return self.db.query(User).filter(User.session_token == token).one_or_none()
