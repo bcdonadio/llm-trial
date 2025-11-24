@@ -18,3 +18,6 @@ Multi-user application to run LLM “trials” with prosecutor prompts, juror vo
 ## API
 - Auth: `/auth/register`, `/auth/login`, `/auth/logout` (token via `Authorization` header)
 - Trials: `/trials` (create/list/get/start) and `/trials/{id}/questions`
+- Rounds & votes: `/trials/{id}/rounds`, `/trials/{id}/rounds/{round}/ask`, `/trials/{id}/rounds/{round}/votes/collect`
+- Judge: `/trials/{id}/judge/validate`, `/trials/{id}/judge/verdict`
+- Archives: `/archives` (list), `/archives/{id}` (get/delete)

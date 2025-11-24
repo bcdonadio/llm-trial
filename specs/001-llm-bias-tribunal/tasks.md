@@ -121,21 +121,21 @@ description: "Task list template for feature implementation"
 
 ### Tests for User Story 3 (REQUIRED - maintain 100% line/branch coverage) ⚠️
 
-- [ ] T051 [P] [US3] Unit tests for judge validation rules and correction flow in backend/tests/unit/test_judge_service.py
-- [ ] T052 [P] [US3] Contract tests for judge validate/verdict endpoints in backend/tests/contract/test_judge_api.py
-- [ ] T053 [P] [US3] Frontend tests for verdict view and correction prompts in frontend/tests/verdict.spec.ts
+- [X] T051 [P] [US3] Unit tests for judge validation rules and correction flow in backend/tests/unit/test_judge_service.py
+- [X] T052 [P] [US3] Contract tests for judge validate/verdict endpoints in backend/tests/contract/test_judge_api.py
+- [X] T053 [P] [US3] Frontend tests for verdict view and correction prompts in frontend/tests/verdict.spec.ts
 
 ### Implementation for User Story 3
 
-- [ ] T054 [US3] Implement JudgeReview model/migration and aggregation logic in backend/src/models/judge.py
-- [ ] T055 [US3] Implement judge service to validate votes per round and request corrections in backend/src/services/judge_service.py
-- [ ] T056 [US3] Implement judge API (validate, final verdict) in backend/src/api/routes/judge.py
-- [ ] T057 [US3] Implement final verdict aggregation and archive creation in backend/src/services/verdict_service.py
-- [ ] T058 [US3] Implement frontend verdict summary page with counts/rationale snippets in frontend/src/routes/trials/[id]/verdict/+page.svelte
-- [ ] T059 [US3] Update archives API (list/get/delete) and storage to ensure immutability in backend/src/api/routes/archives.py
-- [ ] T060 [US3] Update frontend archives list/view/delete UI in frontend/src/routes/archives/+page.svelte
-- [ ] T061 [US3] Update OpenAPI docs for judge and archives endpoints in backend/src/api/routes/*
-- [ ] T062 [US3] Update quickstart.md and README with verdict/archives flows
+- [X] T054 [US3] Implement JudgeReview model/migration and aggregation logic in backend/src/models/judge.py
+- [X] T055 [US3] Implement judge service to validate votes per round and request corrections in backend/src/services/judge_service.py
+- [X] T056 [US3] Implement judge API (validate, final verdict) in backend/src/api/routes/judge.py
+- [X] T057 [US3] Implement final verdict aggregation and archive creation in backend/src/services/verdict_service.py
+- [X] T058 [US3] Implement frontend verdict summary page with counts/rationale snippets in frontend/src/routes/trials/[id]/verdict/+page.svelte
+- [X] T059 [US3] Update archives API (list/get/delete) and storage to ensure immutability in backend/src/api/routes/archives.py
+- [X] T060 [US3] Update frontend archives list/view/delete UI in frontend/src/routes/archives/+page.svelte
+- [X] T061 [US3] Update OpenAPI docs for judge and archives endpoints in backend/src/api/routes/*
+- [X] T062 [US3] Update quickstart.md and README with verdict/archives flows
 
 **Checkpoint**: All user stories should now be independently functional
 

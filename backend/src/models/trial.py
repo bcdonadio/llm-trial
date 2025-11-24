@@ -35,6 +35,15 @@ class Trial(Base):
     rounds = relationship(
         "Round", back_populates="trial", order_by="Round.number", cascade="all, delete-orphan"
     )
+    judge_reviews = relationship(
+        "JudgeReview",
+        back_populates="trial",
+        order_by="JudgeReview.round_number",
+        cascade="all, delete-orphan",
+    )
+    archive = relationship(
+        "Archive", back_populates="trial", uselist=False, cascade="all, delete-orphan"
+    )
 
 
 class QuestionSet(Base):

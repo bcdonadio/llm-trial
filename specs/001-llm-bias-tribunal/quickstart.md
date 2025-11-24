@@ -42,4 +42,6 @@
 - Rounds endpoints: `/trials/{id}/rounds` (list/detail) and `/trials/{id}/rounds/{round}/ask` to trigger a question/response cycle (supports `duration_seconds` for timeout testing).
 - Votes endpoints: `/trials/{id}/rounds/{round}/votes/collect` and `/trials/{id}/rounds/{round}/votes` to capture/review juror decisions.
 - WebSockets: `/trials/{id}/rounds/{round}/stream` streams transcript updates (currently echoes client pings for connectivity tests).
+- Judge endpoints: `/trials/{id}/judge/validate` to flag malformed votes per round and `/trials/{id}/judge/verdict` for final verdict aggregation (creates archive).
+- Archives: `/archives` to list user archives and `/archives/{id}` to fetch or delete (archives are immutable once created).
 - Base URLs default to `http://localhost:8000` (REST) and `ws://localhost:8000` (WebSockets); override via env vars in .env.example.
